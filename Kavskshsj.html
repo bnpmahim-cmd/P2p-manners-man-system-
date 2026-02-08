@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>P2P ডলার ট্রেডিং ম্যানেজমেন্ট</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            font-size: 16px;
+            line-height: 1.5;
+            padding: 10px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background: rgba(30, 41, 59, 0.9);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            text-align: center;
+            border: 1px solid #334155;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            background: linear-gradient(135deg, #10b981, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        
+        .subtitle {
+            color: #94a3b8;
+            font-size: 15px;
+        }
+        
+        .info-box {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.1));
+            border: 1px solid #10b981;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .info-title {
+            color: #10b981;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        
+        .card {
+            background: rgba(30, 41, 59, 0.9);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 1px solid #334155;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .card-title {
+            color: #60a5fa;
+            font-size: 18px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #334155;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .input-group {
+            margin-bottom: 16px;
+        }
+        
+        label {
+            display: block;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 14px;
+            background: #0f172a;
+            border: 1px solid #475569;
+            border-radius: 10px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+        }
+        
+        input:focus, select:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+        
+        .amount-display {
+            display: flex;
+            justify-content: space-between;
+            background: #0f172a;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid #334155;
+        }
+        
+        .amount-item {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .amount-label {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+        
+        .amount-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #60a5fa;
+        }
+        
+        .charge-breakdown {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .charge-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #334155;
+        }
+        
+        .charge-row:last-child {
+            border-bottom: none;
+        }
+        
+        .charge-label {
+            color: #cbd5e1;
+        }
+        
+        .charge-value {
+            font-weight: bold;
+        }
+        
+        .profit {
+            color: #10b981;
+        }
+        
+        .cost {
+            color: #ef4444;
+        }
+        
+        .buyer-info {
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid #3b82f6;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .buyer-title {
+            color: #3b82f6;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .action-btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 17px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 10px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+        
+        .action-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .history-card {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 15px;
+        }
+        
+        .transaction-item {
+            background: #0f172a;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            border: 1px solid #334155;
+        }
+        
+        .transaction-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .transaction-id {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+        
+        .transaction-time {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+        
+        .transaction-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        
+        .detail-item {
+            text-align: center;
+            padding: 10px;
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 8px;
+        }
+        
+        .detail-label {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+        
+        .detail-value {
+            font-weight: bold;
+            font-size: 16px;
+        }
+        
+        .empty-history {
+            text-align: center;
+            padding: 40px 20px;
+            color: #94a3b8;
+        }
+        
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            color: #475569;
+        }
+        
+        .reset-btn {
+            background: #475569;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+<header>
+    <h1>💰 P2P ডলার ট্রেডিং</h1>
+    <p class="subtitle">ক্রেতাকে ১০০০ টাকার জন্য ১০১৫ টাকা দিতে হবে</p>
+</header>
+
+<div class="info-box">
+    <div class="info-title">📢 গুরুত্বপূর্ণ নিয়ম</div>
+    <div>ক্রেতাকে প্রতি ১০০০ টাকার জন্য ১০১৫ টাকা দিতে হবে।</div>
+</div>
+
+<div class="card">
+    <div class="card-title">🧮 ডলার বিক্রি ক্যালকুলেটর</div>
+
+    <div class="input-group">
+        <label>ডলার বিক্রি করবো কত রেটে? (৳ প্রতি $)</label>
+        <input type="number" id="sellRate" value="125" oninput="calculateBuyerPayment()">
+    </div>
+
+    <div class="input-group">
+        <label>কত ডলার বিক্রি করবেন?</label>
+        <input type="number" id="dollarAmount" value="100" oninput="calculateBuyerPayment()">
+    </div>
+
+    <div class="input-group">
+        <label>আপনার সেন্ড মানি চার্জ (৳)</label>
+        <input type="number" id="sendCharge" value="5" oninput="calculateBuyerPayment()">
+    </div>
+
+    <div class="amount-display">
+        <div class="amount-item">
+            <div class="amount-label">মোট ডলার মূল্য</div>
+            <div class="amount-value" id="totalDollarValue">0 ৳</div>
+        </div>
+        <div class="amount-item">
+            <div class="amount-label">ক্রেতার পেমেন্ট</div>
+            <div class="amount-value" id="buyerPayment">0 ৳</div>
+        </div>
+    </div>
+
+    <div class="charge-breakdown">
+        <div class="charge-row">
+            <div class="charge-label">ডলার মূল্য:</div>
+            <div class="charge-value" id="dollarPrice">0 ৳</div>
+        </div>
+        <div class="charge-row">
+            <div class="charge-label">চার্জ (১৫৳/১০০০৳):</div>
+            <div class="charge-value profit" id="chargeAmount">+0 ৳</div>
+        </div>
+        <div class="charge-row">
+            <div class="charge-label">মোট পেমেন্ট:</div>
+            <div class="charge-value" id="totalPayment">0 ৳</div>
+        </div>
+        <div class="charge-row">
+            <div class="charge-label">আপনার নিট আয়:</div>
+            <div class="charge-value profit" id="netIncome">0 ৳</div>
+        </div>
+    </div>
+
+    <div class="buyer-info">
+        <div class="buyer-title">ক্রেতার জন্য মেসেজ:</div>
+        <div id="buyerMessage"></div>
+    </div>
+
+    <button class="action-btn" onclick="completeTransaction()">ট্রানজেকশন সম্পন্ন করুন</button>
+</div>
+
+<div class="card">
+    <div class="card-title">📋 ট্রানজেকশন হিস্ট্রি</div>
+    <div class="history-card" id="transactionHistory">
+        <div class="empty-history">
+            <div class="empty-icon">📝</div>
+            <p>কোন ট্রানজেকশন হয়নি</p>
+        </div>
+    </div>
+    <button class="action-btn reset-btn" onclick="resetAll()">রিসেট করুন</button>
+</div>
+
+<div class="card">
+    <div class="card-title">📊 সামারি</div>
+    <div class="amount-display">
+        <div class="amount-item">
+            <div class="amount-label">মোট বিক্রি</div>
+            <div class="amount-value">$<span id="totalSoldDollars">0</span></div>
+        </div>
+        <div class="amount-item">
+            <div class="amount-label">মোট আয়</div>
+            <div class="amount-value" id="totalEarnings">0 ৳</div>
+        </div>
+        <div class="amount-item">
+            <div class="amount-label">নিট আয়</div>
+            <div class="amount-value" id="totalNetEarnings">0 ৳</div>
+        </div>
+    </div>
+</div>
+
+<script>
+let transactions = JSON.parse(localStorage.getItem('p2p_transactions')) || [];
+let totalSoldDollars = parseFloat(localStorage.getItem('total_sold_dollars')) || 0;
+let totalEarnings = parseFloat(localStorage.getItem('total_earnings')) || 0;
+let totalNetEarnings = parseFloat(localStorage.getItem('total_net_earnings')) || 0;
+
+function calculateBuyerPayment() {
+    const sellRate = parseFloat(document.getElementById('sellRate').value) || 0;
+    const dollarAmount = parseFloat(document.getElementById('dollarAmount').value) || 0;
+    const sendCharge = parseFloat(document.getElementById('sendCharge').value) || 0;
+
+    const dollarValue = sellRate * dollarAmount;
+
+    // ✅ শুধু এখানে ১৪ → ১৫ করা হয়েছে
+    const chargeAmount = (dollarValue / 1000) * 15;
+
+    const totalPayment = dollarValue + chargeAmount;
+    const netIncome = chargeAmount - sendCharge;
+
+    document.getElementById('totalDollarValue').textContent = dollarValue.toFixed(2) + ' ৳';
+    document.getElementById('buyerPayment').textContent = totalPayment.toFixed(2) + ' ৳';
+    document.getElementById('dollarPrice').textContent = dollarValue.toFixed(2) + ' ৳';
+    document.getElementById('chargeAmount').textContent = '+' + chargeAmount.toFixed(2) + ' ৳';
+    document.getElementById('totalPayment').textContent = totalPayment.toFixed(2) + ' ৳';
+    document.getElementById('netIncome').textContent = netIncome.toFixed(2) + ' ৳';
+
+    document.getElementById('buyerMessage').innerHTML = `
+        আপনি <strong>$${dollarAmount}</strong> ডলার কিনতে মোট <strong>${totalPayment.toFixed(2)} টাকা</strong> দিবেন।<br>
+        • ডলারের দাম: ${dollarValue.toFixed(2)} টাকা<br>
+        • চার্জ: ${chargeAmount.toFixed(2)} টাকা (১৫ টাকা/১০০০)
+    `;
+}
+
+function completeTransaction() {
+    const sellRate = parseFloat(document.getElementById('sellRate').value) || 0;
+    const dollarAmount = parseFloat(document.getElementById('dollarAmount').value) || 0;
+    const sendCharge = parseFloat(document.getElementById('sendCharge').value) || 0;
+
+    if (dollarAmount <= 0 || sellRate <= 0) {
+        alert('❌ সঠিক ইনপুট দিন!');
+        return;
+    }
+
+    const dollarValue = sellRate * dollarAmount;
+    const chargeAmount = (dollarValue / 1000) * 15;
+    const totalPayment = dollarValue + chargeAmount;
+    const netIncome = chargeAmount - sendCharge;
+
+    const transaction = {
+        id: Date.now(),
+        date: new Date().toLocaleString(),
+        dollarAmount,
+        sellRate,
+        dollarValue,
+        chargeAmount,
+        totalPayment,
+        sendCharge,
+        netIncome
+    };
+
+    transactions.unshift(transaction);
+
+    totalSoldDollars += dollarAmount;
+    totalEarnings += totalPayment;
+    totalNetEarnings += netIncome;
+
+    saveToLocalStorage();
+    updateTransactionHistory();
+    updateSummary();
+
+    alert(`✅ ট্রানজেকশন সফল!\nক্রেতা দিবেন: ${totalPayment.toFixed(2)}৳\nআপনার লাভ: ${netIncome.toFixed(2)}৳`);
+}
+
+function updateTransactionHistory() {
+    const historyContainer = document.getElementById('transactionHistory');
+
+    if (transactions.length === 0) {
+        historyContainer.innerHTML = `
+            <div class="empty-history">
+                <div class="empty-icon">📝</div>
+                <p>কোন ট্রানজেকশন হয়নি</p>
+            </div>`;
+        return;
+    }
+
+    let html = '';
+    transactions.forEach(t => {
+        html += `
+        <div class="transaction-item">
+            <div class="transaction-header">
+                <div class="transaction-id">#${t.id.toString().slice(-6)}</div>
+                <div class="transaction-time">${t.date}</div>
+            </div>
+            <div class="transaction-details">
+                <div class="detail-item">
+                    <div class="detail-label">ডলার</div>
+                    <div class="detail-value">$${t.dollarAmount}</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">রেট</div>
+                    <div class="detail-value">${t.sellRate}৳</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">ক্রেতার পেমেন্ট</div>
+                    <div class="detail-value">${t.totalPayment.toFixed(2)}৳</div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-label">নিট আয়</div>
+                    <div class="detail-value" style="color:${t.netIncome>=0?'#10b981':'#ef4444'}">
+                        ${t.netIncome.toFixed(2)}৳
+                    </div>
+                </div>
+            </div>
+        </div>`;
+    });
+
+    historyContainer.innerHTML = html;
+}
+
+function updateSummary() {
+    document.getElementById('totalSoldDollars').textContent = totalSoldDollars.toFixed(2);
+    document.getElementById('totalEarnings').textContent = totalEarnings.toFixed(2) + ' ৳';
+    document.getElementById('totalNetEarnings').textContent = totalNetEarnings.toFixed(2) + ' ৳';
+}
+
+function saveToLocalStorage() {
+    localStorage.setItem('p2p_transactions', JSON.stringify(transactions));
+    localStorage.setItem('total_sold_dollars', totalSoldDollars);
+    localStorage.setItem('total_earnings', totalEarnings);
+    localStorage.setItem('total_net_earnings', totalNetEarnings);
+}
+
+function resetAll() {
+    if (confirm('সব ডাটা মুছে ফেলবেন?')) {
+        transactions = [];
+        totalSoldDollars = 0;
+        totalEarnings = 0;
+        totalNetEarnings = 0;
+        localStorage.clear();
+        updateTransactionHistory();
+        updateSummary();
+        calculateBuyerPayment();
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    calculateBuyerPayment();
+    updateTransactionHistory();
+    updateSummary();
+});
+</script>
+
+</div>
+</body>
+</html>
